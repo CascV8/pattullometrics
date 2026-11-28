@@ -1099,7 +1099,7 @@ wheels = [
 [[package]]
 name = "team-metrics"
 version = "0.1.0"
-source = { git = "https://github.com/CascV8/team-metrics.git#3425f257fc7b8beadfb6b12368364fff597f4531" }
+source = { git = "https://github.com/CascV8/team-metrics.git#ad645f15748f59c91dab345e64ae55bf061f86b7" }
 dependencies = [
     { name = "nhl-microstats" },
     { name = "numpy" },
