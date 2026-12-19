@@ -161,10 +161,14 @@ def _bios(y: int, goalie: bool = False) -> dict:
     by NHL id, from the NHL's bios report for the season; {} if the report can't be had."""
     try:
         df = (ps.nhl.goalie_stats if goalie else ps.nhl.skater_stats)(y, report="bios")
-        rookies = _rookies(y, goalie)
     except Exception as e:   # the directory's filters are an extra
         log.warning("%s: no bios (%s)", y, e)
         return {}
+    try:
+        rookies = _rookies(y, goalie)
+    except Exception as e:   # only the rookie flag is lost: the NHL's isRookie filter has been rejected before
+        log.warning("%s: no rookie flags (%s)", y, e)
+        rookies = set()
     num = lambda v: int(v) if isinstance(v, (int, float)) and v == v else None
     text = lambda v: v if isinstance(v, str) else ""   # a blank comes through as NaN, which isn't JSON
     return {int(r["player_id"]): {
