@@ -7,6 +7,7 @@ and the updater that rebuilds them as games come in. This repo is the UI; the nu
   goalie ratings
 - [team-metrics](https://github.com/CascV8/team-metrics): team metrics and ranks, and lineups
 - [NHLe](https://github.com/CascV8/NHLe): the NHLe prospect cards (`nhle.html`), added at deploy
+- [transit-ridership](https://github.com/CascV8/transit-ridership): the transit ridership map (`transit/`), copied in at deploy
 
 all installed from GitHub (`uv sync`).
 
