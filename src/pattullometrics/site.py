@@ -35,7 +35,6 @@ from pathlib import Path
 
 import pandas as pd
 import puckscrape as ps
-from puckscrape import _http
 import pyarrow.parquet as pq
 from puckscrape._util import start_year
 
@@ -139,21 +138,60 @@ def games_status(y: int) -> dict:
     return {"games": len(list(folder.glob("*_pbp.parquet"))), "awaiting_shifts": missing}
 
 
-ROOKIES = "https://api.nhle.com/stats/rest/en/{who}/bios"
+GP_CACHE = collect.DATA / "season_gp"   # games played by NHL id, one file per finished season (they don't change)
+ROOKIE_AGE = 26                          # not 26 by September 15 of the season
+ROOKIE_PRIOR_MAX, ROOKIE_PRIOR_SOME = 25, 6
 
 
-def _rookies(y: int, goalie: bool) -> set[int]:
-    """NHL ids of the season's rookies by the NHL's own rule (the Calder's: no more than 25 games in
-    any earlier season, nor 6+ in each of two, and not 26 by September 15)."""
-    ids, start = set(), 0
-    while True:   # the API returns at most 100 rows per request, whatever `limit` says
-        d = _http.get_json(ROOKIES.format(who="goalie" if goalie else "skater"), params={
-            "limit": 100, "start": start, "cayenneExp": f"seasonId={y}{y + 1} and gameTypeId=2 and isRookie='1'"})
-        page = d.get("data", [])
-        ids |= {int(r["playerId"]) for r in page}
-        start += len(page)
-        if len(page) < 100 or start >= d.get("total", start + 1):
-            return ids
+def _season_gp(y: int, goalie: bool) -> dict[int, int]:
+    """Regular-season games played by NHL id in season ``y``, from the NHL's bios report."""
+    path = GP_CACHE / f"{'goalie' if goalie else 'skater'}-{y}.json"
+    if path.exists():
+        return {int(k): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()}
+    df = (ps.nhl.goalie_stats if goalie else ps.nhl.skater_stats)(y, report="bios")
+    gp = {int(r["player_id"]): int(r["games_played"]) for r in df.to_dict("records")
+          if r.get("player_id") == r.get("player_id") and r.get("games_played") == r.get("games_played")}
+    today = dt.date.today()
+    if (today.year, today.month) >= (y + 1, 7):   # finished: keep it
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(gp), encoding="utf-8")
+    return gp
+
+
+def _first_season(v) -> int | None:
+    """20232024 (or "20232024") -> 2023; None for a blank."""
+    try:
+        return int(str(int(v))[:4])
+    except (TypeError, ValueError):
+        return None
+
+
+def _rookies(y: int, goalie: bool, df: pd.DataFrame) -> set[int]:
+    """NHL ids of the season's rookies by the NHL's own rule (the Calder's): not 26 by September 15,
+    no more than 25 games in any earlier season, nor 6+ in each of two. ``df`` is the season's bios
+    report. The stats API's isRookie filter does this but has been rejected since December 2026, so
+    the rule is applied to each earlier season's games played instead (it matches the filter's
+    2021-22 list exactly)."""
+    cutoff = dt.date(y - ROOKIE_AGE, 9, 15)
+    cands = {}
+    for r in df.to_dict("records"):
+        pid, born, first = r.get("player_id"), r.get("birth_date"), _first_season(r.get("first_season_for_game_type"))
+        if pid != pid or first is None:
+            continue
+        try:
+            if born and dt.date.fromisoformat(str(born)[:10]) <= cutoff:
+                continue
+        except ValueError:
+            pass
+        cands[int(pid)] = first
+    prior = {p: [] for p in cands}
+    for s in range(min((f for f in cands.values() if f < y), default=y), y):
+        gp = _season_gp(s, goalie)
+        for p in prior:
+            if p in gp:
+                prior[p].append(gp[p])
+    return {p for p, g in prior.items()
+            if all(n <= ROOKIE_PRIOR_MAX for n in g) and sum(n >= ROOKIE_PRIOR_SOME for n in g) < 2}
 
 
 def _bios(y: int, goalie: bool = False) -> dict:
@@ -165,8 +203,8 @@ def _bios(y: int, goalie: bool = False) -> dict:
         log.warning("%s: no bios (%s)", y, e)
         return {}
     try:
-        rookies = _rookies(y, goalie)
-    except Exception as e:   # only the rookie flag is lost: the NHL's isRookie filter has been rejected before
+        rookies = _rookies(y, goalie, df)
+    except Exception as e:   # only the rookie flag is lost
         log.warning("%s: no rookie flags (%s)", y, e)
         rookies = set()
     num = lambda v: int(v) if isinstance(v, (int, float)) and v == v else None
