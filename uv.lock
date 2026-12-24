@@ -841,7 +841,7 @@ wheels = [
 [[package]]
 name = "puckscrape"
 version = "0.1.0"
-source = { git = "https://github.com/CascV8/Puckscrape.git#eb825a40558fa61b9397629e914d510902a33683" }
+source = { git = "https://github.com/CascV8/Puckscrape.git#6a63924b9bab8c182105f63417cb1f7d6777402b" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "curl-cffi" },
