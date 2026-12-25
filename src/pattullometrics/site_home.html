@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pattullometrics</title>
-<meta name="description" content="NHL player, goalie and team metrics, prospect cards, and Metro Vancouver transit ridership.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
@@ -34,16 +33,17 @@ h1 .accent { color: var(--bridge-blue); }   /* PATTULLO in the arch's orange, ME
 .choice:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { .choice:hover { transform: translateY(-2px); } }
 .choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.choice h2 { font: 700 1.75rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0; }
+.kicker { font: 600 .78rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.choice h2 { font: 700 2rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0; }
 .choice p { margin: 0; color: var(--muted); }
 .go { margin-top: auto; padding-top: 6px; font: 700 1rem var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.status { font-size: .875rem; color: var(--muted); min-height: 1.4em; }
+.status { font-size: .88rem; color: var(--muted); min-height: 1.4em; }
 .status b { color: var(--ink); font-weight: 600; }
 
 /* Small previews of what's behind each door: percentile chips, and an outcome bar. */
 .chips { display: flex; gap: 5px; flex-wrap: wrap; }
 /* The chips use the microstats table's tiers and colours (site_index.html), so they look exactly like real cells. */
-.chips i { font: 700 .875rem/1 var(--display); font-style: normal; color: #fff; padding: 4px 6px; border-radius: 4px;
+.chips i { font: 700 .86rem/1 var(--display); font-style: normal; color: #fff; padding: 4px 6px; border-radius: 4px;
   min-width: 2.4em; text-align: center; }
 .t-elite { background: var(--elite) } .t-good { background: var(--good) } .t-avg { background: var(--avg); color: var(--ink) }
 .t-weak { background: var(--weak) }
@@ -54,7 +54,7 @@ h1 .accent { color: var(--bridge-blue); }   /* PATTULLO in the arch's orange, ME
 .bar i { display: block; }
 /* The NHLe card's bar, each part named inside its own colour (as on the cards) */
 .bar.named { height: 24px; }
-.bar.named i { display: grid; place-items: center; font: 700 .875rem/1 var(--display); letter-spacing: .06em;
+.bar.named i { display: grid; place-items: center; font: 700 .78rem/1 var(--display); letter-spacing: .06em;
   text-transform: uppercase; font-style: normal; color: #fff; }
 /* The Pattullo Bridge sits on the title, drawn in strokes of the ink colour so it works in both themes. */
 .bridge { display: block; width: min(420px, 100%); height: auto; margin: 0 0 6px; }
@@ -64,29 +64,6 @@ h1 .accent { color: var(--bridge-blue); }   /* PATTULLO in the arch's orange, ME
    The script lines it up with the letters; until it has (or without it) the bridge simply sits above the title. */
 .brand { position: relative; width: fit-content; max-width: 100%; margin: 0 auto 36px; }   /* centred on the page */
 .brand.aligned .bridge { position: absolute; margin: 0; max-width: none; }
-
-/* ── The same on every page: five text sizes (14, 16, 20, 28, 40 px), one control height, one nav ── */
-:root { --h: 36px; --on-light: #0b1117; }
-@media (pointer: coarse) { :root { --h: 44px; } }   /* fingers get bigger targets than a mouse */
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0 0 8px; font: 600 .875rem var(--body); }
-.nav a { display: inline-flex; align-items: center; min-height: var(--h); color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--ink); }
-.seg button, select, input:not([type="checkbox"]), .dl, .dl-trend, .dl-card, .filters-btn { min-height: var(--h); }
-.seg button, label { text-transform: none; letter-spacing: 0; font-size: .875rem; }
-input, select { font-size: 1rem; }   /* under 16 px an iPhone zooms in on focus */
-.t-elite, .t-weak { color: var(--on-light); }   /* white fails contrast on the light blue and the orange */
-.note { border: 0; padding: 0; background: none; color: var(--muted); max-width: 75ch; font-size: .875rem; }
-.note b { color: var(--ink); font-weight: 600; }
-:is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-summary { min-height: var(--h); display: flex; align-items: center; }
-h1 { text-wrap: balance; }
-
-.lc { text-transform: none; }
-.bar.named i { color: var(--on-light); }
-.choice { gap: 12px; }
-@media (hover: none) { .choice:hover { transform: none; border-color: var(--line); } }
-.chips .t-elite, .chips .t-weak { color: var(--on-light); }
-.bar.named i { text-transform: none; letter-spacing: 0; }
 </style>
 </head>
 <body>
@@ -101,42 +78,47 @@ h1 { text-wrap: balance; }
 
   <div class="choices">
     <a class="choice" href="microstats.html">
+      <span class="kicker">NHL skaters</span>
       <h2>Microstats</h2>
-      <p>Every skater and goalie, as percentiles against their position.</p>
+      <p>Every skater's season as percentiles against their position, updated after every game.</p>
       <span class="chips" aria-hidden="true">
         <i>94</i><i>78</i><i>52</i><i>21</i>
       </span>
       <span class="status" id="ms-status"></span>
-      <span class="go">Browse players</span>
+      <span class="go">Browse skaters →</span>
     </a>
 
     <a class="choice" href="nhle.html">
-      <h2>NHL<span class="lc">e</span> cards</h2>
-      <p>Any prospect's scoring as an NHL rate, with the odds of a star or an NHLer.</p>
+      <span class="kicker">Prospects</span>
+      <h2>NHLe cards</h2>
+      <p>Any prospect's scoring translated to an NHL rate, and what that rate has meant historically.</p>
       <span class="bar named" aria-label="Star, NHLer and bust chances">
-        <i style="flex:1;background:var(--star)">Star</i><i style="flex:1;background:var(--nhler)">NHLer</i><i style="flex:1;background:var(--bust);color:var(--ink)">Bust</i>
+        <i style="flex:1;background:var(--star)">Star</i><i style="flex:1;background:var(--nhler)">NHLer</i><i style="flex:1;background:var(--bust)">Bust</i>
       </span>
-      <span class="status">D-1 to D+5</span>
-      <span class="go">Look up a prospect</span>
+      <span class="status">For every season from D-1 to D+5</span>
+      <span class="go">Look up a prospect →</span>
     </a>
 
     <a class="choice" href="teams.html">
+      <span class="kicker">NHL teams</span>
       <h2>Team metrics</h2>
-      <p>All 32 teams ranked, with their latest lines, power play and penalty kill.</p>
+      <p>All 32 teams ranked across the league, with their latest lines.</p>
       <span class="chips" aria-hidden="true">
         <i data-rank="2">2nd</i><i data-rank="9">9th</i><i data-rank="17">17th</i><i data-rank="28">28th</i>
       </span>
-      <span class="go">Browse teams</span>
+      <span class="status">Lines · power play · penalty kill</span>
+      <span class="go">Browse teams →</span>
     </a>
 
     <a class="choice" href="transit/">
+      <span class="kicker">Metro Vancouver</span>
       <h2>Transit ridership</h2>
-      <p>Every bus, SkyTrain and SeaBus route on a map, ranked by riders.</p>
+      <p>Every bus, SkyTrain and SeaBus route on a map, ranked by how many people ride it.</p>
       <span class="lines" aria-hidden="true">
-        <i style="height:2px;background:#d9977f"></i><i style="height:4px;background:#cd6e5a"></i><i style="height:6px;background:#c9524a"></i><i style="height:9px;background:#d94a45"></i><i style="height:12px;background:#ee6058"></i><i style="height:16px;background:#ff8d80"></i>
+        <i style="height:2px;background:#84351e"></i><i style="height:4px;background:#a94423"></i><i style="height:6px;background:#d2552c"></i><i style="height:9px;background:#ee7c50"></i><i style="height:12px;background:#f7a987"></i><i style="height:16px;background:#fdd9c8"></i>
       </span>
-      <span class="status">2011 to 2025</span>
-      <span class="go">Open the map</span>
+      <span class="status">2016 to 2025</span>
+      <span class="go">Open the map →</span>
     </a>
   </div>
 
@@ -192,7 +174,7 @@ fetch("data/meta.json").then(r => r.json()).then(m => {
   const s = m.seasons[0];
   const built = new Date(m.built).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
   document.getElementById("ms-status").innerHTML =
-    `<b>${s.name}</b>: ${s.players} skaters` + (s.games != null ? `, ${s.games} games` : "") + `, updated ${built}`;
+    `<b>${s.name}</b> · ${s.players} skaters` + (s.games != null ? ` · ${s.games} games` : "") + ` · updated ${built}`;
 }).catch(() => {});
 </script>
 </body>

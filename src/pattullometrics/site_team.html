@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team · Pattullometrics</title>
-<meta name="description" content="An NHL team's metric ranks, latest lines, special teams and rank history.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
@@ -27,17 +26,17 @@
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--body); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--body); }
 a { color: var(--accent); }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
-.nav { margin: 0 0 14px; font: 600 .875rem var(--body); display: flex; align-items: center; gap: 14px; }
+.nav { margin: 0 0 14px; font: 600 .86rem var(--body); display: flex; align-items: center; gap: 14px; }
 /* the season picker sits beside the Lineup / Rank history tabs */
-.season { color: var(--muted); font: 600 .875rem var(--body); display: flex; align-items: center; gap: 8px; }
-.season select { font: 600 .875rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+.season { color: var(--muted); font: 600 .86rem var(--body); display: flex; align-items: center; gap: 8px; }
+.season select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
   border-radius: 6px; padding: 6px 8px; }
-h2 { font: 600 .875rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+h2 { font: 600 .8rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 section { margin-top: 30px; }
-.note { color: var(--muted); font-size: .875rem; margin: -4px 0 14px; max-width: 95ch; }
+.note { color: var(--muted); font-size: .82rem; margin: -4px 0 14px; max-width: 95ch; }
 
 /* percentile boxes: solid tier colour, the number with its suffix (56th) */
 .pct { display: inline-grid; place-items: center; min-width: 3.2em; padding: 6px 8px; border-radius: 6px;
@@ -51,13 +50,13 @@ section { margin-top: 30px; }
 .team-head .logo { display: block; height: 70px; width: 70px; flex: none; }   /* the script crops it and sets its size */
 .team-head .logo svg { display: block; width: 100%; height: 100%; }
 .status { color: var(--muted); }
-.team-head h1 { font: 700 2.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0; }
+.team-head h1 { font: 700 2.6rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0; }
 .team-head .sub { color: var(--muted); margin-top: 6px; font-weight: 600; }
 .team-ovr { margin-left: auto; display: flex; align-items: center; gap: 14px; }
 .team-ovr .txt { text-align: right; display: grid; gap: 2px; }
-.team-ovr .k { font: 600 .875rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.team-ovr .r { font: 700 1.25rem var(--display); letter-spacing: .02em; }
-.team-ovr .pct { font-size: 2.5rem; min-width: 2.6em; padding: 14px 16px; border-radius: 10px; }
+.team-ovr .k { font: 600 .8rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.team-ovr .r { font: 700 1.15rem var(--display); letter-spacing: .02em; }
+.team-ovr .pct { font-size: 3.4rem; min-width: 2.6em; padding: 14px 16px; border-radius: 10px; }
 /* the standings place by P%, beside the analytical overall: the same labels and box */
 .team-ovr .standing { display: flex; align-items: center; gap: 14px; padding-left: 14px; border-left: 1px solid var(--line); }
 
@@ -70,18 +69,18 @@ section { margin-top: 30px; }
   padding: 14px 14px 8px; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart .grid line { stroke: var(--line); stroke-width: 1; }
-.chart .axis text { fill: var(--muted); font: 600 14px var(--body); font-variant-numeric: tabular-nums; }
+.chart .axis text { fill: var(--muted); font: 600 12px var(--body); font-variant-numeric: tabular-nums; }
 .chart .series path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart .series circle { stroke: var(--surface); stroke-width: 2; }
-.chart .lbl { fill: var(--ink); font: 600 14px var(--body); }
+.chart .lbl { fill: var(--ink); font: 600 12px var(--body); }
 .chart .xhair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 8px; font: 600 .875rem var(--body); color: var(--muted); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 8px; font: 600 .82rem var(--body); color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid; }
 .legend i.dash { border-top-style: dashed; }
 .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
-  padding: 8px 10px; font: 600 .875rem var(--body); white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
-.tip b { font: 700 .875rem var(--display); letter-spacing: .04em; display: block; margin-bottom: 3px; }
+  padding: 8px 10px; font: 600 .8rem var(--body); white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.tip b { font: 700 .9rem var(--display); letter-spacing: .04em; display: block; margin-bottom: 3px; }
 .tip .row { display: flex; align-items: center; gap: 7px; color: var(--muted); }
 .tip .row strong { color: var(--ink); }
 .tip .sw { width: 10px; height: 10px; border-radius: 50%; }
@@ -91,10 +90,10 @@ section { margin-top: 30px; }
 .metrics { display: grid; grid-template-columns: repeat(var(--c-lg, 6), 1fr); gap: 16px 12px;
   padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
 .metric { display: grid; justify-items: stretch; align-content: start; gap: 5px; min-width: 0; }
-.metric .k { font: 600 .875rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center;
+.metric .k { font: 600 .74rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center;
   white-space: nowrap; }
-.metric .pct { font-size: 1.75rem; min-width: 0; width: 100%; max-width: 116px; justify-self: center; height: 54px; display: grid; place-items: center; padding: 0; border-radius: 7px; }
-.metric .v { font: 600 .875rem var(--body); color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.metric .pct { font-size: 1.6rem; min-width: 0; width: 100%; max-width: 116px; justify-self: center; height: 54px; display: grid; place-items: center; padding: 0; border-radius: 7px; }
+.metric .v { font: 600 .78rem var(--body); color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 
 /* lineup cards: taller, not wider: photo and name, then the scoring line beside the overall */
 .lines { display: grid; gap: var(--gap); }
@@ -107,14 +106,14 @@ section { margin-top: 30px; }
 .pl img { grid-row: 1 / -1; width: 100px; height: 96px; object-fit: cover; object-position: top; border-radius: 6px; }
 .pl .who { min-width: 0; margin-top: -3px; }   /* the name's cap height, not its line box, on the top margin */
 .pl .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pl > .pct { grid-column: 2; align-self: end; justify-self: stretch; min-width: 0; font-size: 2.5rem; padding: 10px 0;
+.pl > .pct { grid-column: 2; align-self: end; justify-self: stretch; min-width: 0; font-size: 2.4rem; padding: 10px 0;
   border-radius: 9px; }
-.pl .score { display: block; font: 600 .875rem var(--body); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl .score { display: block; font: 600 .7rem var(--body); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pl .score b { color: var(--ink); font-weight: 700; }
 
 /* view switches */
 /* download: one card as a PNG, the analytics (header and metrics) with the rank history chart under them, never the lineup */
-.dl { margin-left: auto; font: 600 .875rem var(--body); letter-spacing: .03em; color: var(--ink); background: var(--surface);
+.dl { margin-left: auto; font: 600 .78rem var(--body); letter-spacing: .03em; color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
 .dl:disabled { opacity: .6; cursor: progress; }
 .shot-only { display: none; }
@@ -123,14 +122,14 @@ section { margin-top: 30px; }
 .capturing .shot-only { display: revert; }
 .capturing .metrics { grid-template-columns: repeat(var(--c-lg, 6), 1fr); padding: 18px 20px; }
 .capturing .team-head { flex-wrap: nowrap; } .capturing .team-ovr { margin-left: auto; }
-.capturing .team-ovr .pct { font-size: 2.5rem; padding: 14px 16px; }
+.capturing .team-ovr .pct { font-size: 3.4rem; padding: 14px 16px; }
 .capturing .team-ovr, .capturing .team-ovr .standing { gap: 14px; } .capturing .team-ovr .standing { padding-left: 14px; }
 .capturing section { margin-top: 18px; }
-.shot-foot { margin-top: 12px; text-align: right; font: 600 .875rem var(--display); letter-spacing: .1em; text-transform: uppercase;
+.shot-foot { margin-top: 12px; text-align: right; font: 600 .78rem var(--display); letter-spacing: .1em; text-transform: uppercase;
   color: var(--muted); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 10px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
-.seg button { font: 600 .875rem var(--body); letter-spacing: .03em; text-transform: uppercase; border: 0; background: none;
+.seg button { font: 600 .82rem var(--body); letter-spacing: .03em; text-transform: uppercase; border: 0; background: none;
   color: var(--muted); padding: 7px 12px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
@@ -140,7 +139,7 @@ section { margin-top: 30px; }
   border: 1px solid var(--line); border-radius: 14px 14px 60px 60px; background:
   radial-gradient(circle at 50% 100%, rgba(140,179,217,.10) 0 70px, transparent 71px), var(--bg); }
 .zone .row { display: flex; gap: var(--gap); justify-content: center; }
-.zone .net { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font: 600 .875rem var(--display);
+.zone .net { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font: 600 .7rem var(--display);
   letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 /* the power play's zone is flipped: net at the top, the point at the bottom */
 .zone.pp { padding: 30px 16px 18px; border-radius: 60px 60px 14px 14px; background:
@@ -151,60 +150,15 @@ section { margin-top: 30px; }
 @media (max-width: 800px) {
   .line, .line.pair { grid-template-columns: 1fr; }
   .team-head { flex-wrap: wrap; } .team-ovr { margin-left: 0; }
-  .team-head h1 { font-size: 1.75rem; }
+  .team-head h1 { font-size: 2rem; }
   .zone .row { flex-wrap: wrap; }
 }
 @media (max-width: 800px) { .metrics { grid-template-columns: repeat(var(--c-md, 4), 1fr); } }
 @media (max-width: 560px) {   /* both boxes side by side on a phone */
   .metrics { grid-template-columns: repeat(var(--c-sm, 3), 1fr); padding: 14px 10px; }
   .team-ovr, .team-ovr .standing { gap: 8px; } .team-ovr .standing { padding-left: 8px; }
-  .team-ovr .pct { font-size: 1.75rem; min-width: 2.3em; padding: 9px 8px; }
+  .team-ovr .pct { font-size: 1.9rem; min-width: 2.3em; padding: 9px 8px; }
 }
-
-/* ── The same on every page: five text sizes (14, 16, 20, 28, 40 px), one control height, one nav ── */
-:root { --h: 36px; --on-light: #0b1117; }
-@media (pointer: coarse) { :root { --h: 44px; } }   /* fingers get bigger targets than a mouse */
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0 0 8px; font: 600 .875rem var(--body); }
-.nav a { display: inline-flex; align-items: center; min-height: var(--h); color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--ink); }
-.seg button, select, input:not([type="checkbox"]), .dl, .dl-trend, .dl-card, .filters-btn { min-height: var(--h); }
-.seg button, label { text-transform: none; letter-spacing: 0; font-size: .875rem; }
-input, select { font-size: 1rem; }   /* under 16 px an iPhone zooms in on focus */
-.t-elite, .t-weak { color: var(--on-light); }   /* white fails contrast on the light blue and the orange */
-.note { border: 0; padding: 0; background: none; color: var(--muted); max-width: 75ch; font-size: .875rem; }
-.note b { color: var(--ink); font-weight: 600; }
-:is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-summary { min-height: var(--h); display: flex; align-items: center; }
-h1 { text-wrap: balance; }
-
-/* lineup: a row of three fills the page; photo, name and scoring, then the percentile */
-.line, .line.pair, .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pl, .line .pl { width: 100%; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-rows: 1fr; align-items: center; }
-.pl img { grid-row: 1; width: 64px; height: 60px; } .pl .who { margin-top: 0; }
-.pl > .pct { grid-column: 3; align-self: center; font-size: 1.25rem; min-width: 60px; padding: 12px 8px; border-radius: 6px; }
-.pl .score b { font-weight: 600; }
-.zone, .chart { max-width: none; } .zone .pl { width: 320px; }
-.team-ovr .pct { font-size: 2.5rem; min-width: 2.4em; padding: 12px; } .capturing .team-ovr .pct { font-size: 2.5rem; padding: 12px; }
-.metric .pct { font-size: 1.25rem; height: 44px; } .metric .k { letter-spacing: .04em; } h2 { letter-spacing: .06em; font-size: 1rem; color: var(--ink); }
-.dl { padding-inline: 14px; }
-@media (max-width: 1000px) { .zone .pl { width: 280px; } }
-@media (max-width: 800px) { .line, .line.pair, .cards { grid-template-columns: minmax(0, 1fr); } .zone { border-radius: 14px; padding-inline: 10px; } .zone.pp { border-radius: 14px; } .zone .row { width: 100%; } .zone .pl { width: 100%; }
-  .team-head { padding: 16px; } }
-@media (max-width: 560px) { .team-ovr { width: 100%; justify-content: space-between; } .team-ovr .pct { font-size: 1.75rem; } .team-ovr .txt { text-align: left; } .team-ovr .k { letter-spacing: .02em; } .team-ovr .r { font-size: 1rem; } }
-@media (max-width: 560px) {   /* each rank sits under its own label */
-  .team-ovr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .team-ovr > div:not(.standing) { min-width: 0; }
-  .capturing .team-ovr { display: flex; }
-}
-.team-ovr .k, .team-ovr .r { white-space: nowrap; } .capturing .team-ovr .pct { font-size: 1.75rem; }
-.shot-foot { text-transform: none; letter-spacing: 0; }
-@media (max-width: 560px) {   /* two rows, label left and rank right (a download keeps them side by side) */
-  .team-ovr:not(.capturing *) { grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
-  .standing:not(.capturing *) { display: contents; } .team-ovr:not(.capturing *) .pct { font-size: 1.25rem; padding: 10px 8px; min-width: 64px; }
-}
-summary { display: list-item; line-height: var(--h); }
-.nav[hidden] { display: none; }
-.capturing .team-ovr { width: auto; justify-content: flex-end; } .capturing .team-ovr .r { font-size: 1.25rem; } .capturing .team-ovr .txt { text-align: right; }
-.capturing .team-head h1 { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -221,7 +175,7 @@ summary { display: list-item; line-height: var(--h); }
     <div class="metrics" id="metrics"></div>
   </section>
   <section class="shot-only" id="shot-history"></section>
-  <div class="shot-foot shot-only">Pattullometrics, 5v5</div>
+  <div class="shot-foot shot-only">Pattullometrics · 5v5</div>
   </div>
 
   <div class="tabs bar">
@@ -270,7 +224,8 @@ summary { display: list-item; line-height: var(--h); }
   <div id="tab-history" hidden>
   <section>
     <h2>Analytical rank vs standings</h2>
-    <p class="note">Analytical OVR is the average of the team's metric ranks, ranked again. Standings are by points percentage.</p>
+    <p class="note">Each season, the team's analytical OVR (the average of its metric ranks, ranked again) against where it
+      stood in the league by points percentage. 1st is at the top.</p>
     <div class="chart" id="chart"></div>
   </section>
   </div>
@@ -296,8 +251,8 @@ const SLOT = { LW: "LW", C: "C", RW: "RW", LD: "LD", RD: "RD", G1: "Starter", G2
 function card(p, slot) {
   const goalie = p.pos === "G";
   const href = !p.id ? "#" : `${goalie ? "goalie" : "player"}.html?season=${TEAM.season}&id=${p.id}`;
-  const line = goalie ? (p.rec ? `<b>${esc(p.rec)}</b>, <b>${esc(p.sv)}</b>` : "")
-    : p.gp != null ? `<b>${p.g}</b>G <b>${p.a}</b>A <b>${p.pts}</b>P in ${p.gp}` : "";
+  const line = goalie ? (p.rec ? `<b>${esc(p.rec)}</b> · <b>${esc(p.sv)}</b> SV% · ${p.gp} GP` : "")
+    : p.gp != null ? `<b>${p.pts}</b> P ·<b>${p.g}</b> G · <b>${p.a}</b> A · ${p.gp} GP` : "";
   return `<a class="pl" href="${href}"><img src="${shot(p)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
     <span class="who"><div class="nm">${esc(p.name)}</div><span class="score">${line}</span></span>${box(p.ovr)}</a>`;
 }
@@ -306,7 +261,7 @@ function card(p, slot) {
 function render() {
 document.title = `${TEAM.name} · Pattullometrics`;
 $("head").innerHTML = `<span class="logo" id="logo"></span>
-  <div class="titles"><h1>${esc(TEAM.name)}</h1><div class="sub">${TEAM.seasonName}, ${TEAM.record}${TEAM.gp ? `, ${(50 * TEAM.points / TEAM.gp).toFixed(1)} P%` : ""}, ${TEAM.points} pts</div></div>
+  <div class="titles"><h1>${esc(TEAM.name)}</h1><div class="sub">${TEAM.seasonName} · ${TEAM.record}${TEAM.gp ? ` · ${(50 * TEAM.points / TEAM.gp).toFixed(1)} P%` : ""} · ${TEAM.points} pts</div></div>
   <div class="team-ovr">
     <div class="txt"><span class="k">Analytical OVR</span><span class="r">of ${TEAM.teams} teams</span></div>
     <span title="Analytical OVR: the average of the team's metric ranks, ranked against all ${TEAM.teams} teams">${rankBox(TEAM.rank)}</span>
@@ -361,7 +316,7 @@ async function capture(node, file, button) {
   node.classList.add("capturing"); fitLogo();
   // the one card: the header and metrics, then the rank history chart (drawn if its tab hasn't been opened yet)
   const hist = $("shot-history");
-  await drawHistory(780);
+  await drawHistory();
   const chart = $("chart").cloneNode(true);
   chart.removeAttribute("id"); chart.querySelectorAll("#tip, #xhair").forEach(el => el.remove());
   hist.innerHTML = `<h2>Analytical rank vs standings</h2>`; hist.append(chart);
@@ -374,7 +329,7 @@ async function capture(node, file, button) {
   } catch (err) {
     alert(`Couldn't make the image (${err.message || err}).`);
   } finally {
-    hist.replaceChildren(); if (!$("tab-history").hidden) drawHistory();
+    hist.replaceChildren();
     node.classList.remove("capturing"); fitLogo();
     button.disabled = false; button.textContent = label;
   }
@@ -396,14 +351,13 @@ function showTab(t) {
 let HISTORY;
 const SERIES = [{ k: "rank", name: "Analytical OVR", short: "Analytical", c: "#4a8ad6", dash: "" },
                 { k: "standing", name: "Standings (P%)", short: "Standings", c: "#d06a1f", dash: "" }];
-async function drawHistory(width) {
+async function drawHistory() {
   if (HISTORY === undefined) {
     try { HISTORY = (await (await fetch("data/teams/history.json")).json())[TEAM.abbrev] || []; } catch { HISTORY = []; }
   }
   const h = HISTORY;
   if (!h.length) { $("chart").innerHTML = `<p class="note" style="margin:0">No seasons tracked yet.</p>`; return; }
-  // drawn at the width it is shown, so the labels stay readable on a phone; a download is always the full width
-  const W = width || Math.max(300, Math.min(780, $("chart").clientWidth - 30 || 780)), H = 300, L = 44, R = W < 500 ? 48 : 124, T = 14, B = 34;
+  const W = 780, H = 300, L = 44, R = 130, T = 14, B = 30;
   const n = Math.max(...h.map(e => e.teams));
   const x = i => h.length < 2 ? (L + W - R) / 2 : L + 20 + i * (W - L - R - 40) / (h.length - 1);
   const y = r => T + (r - 1) * (H - T - B) / Math.max(n - 1, 1);
@@ -414,24 +368,20 @@ async function drawHistory(width) {
     const i = pts.findLastIndex(Boolean);
     return `<g class="series"><path d="${d}" stroke="${s.c}" stroke-dasharray="${s.dash}"/>
       ${pts.map((p, j) => p ? `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${s.c}"><title>${esc(h[j].name)}: ${s.name} ${ordinal(h[j][s.k])}</title></circle>` : "").join("")}
-      ${i >= 0 ? `<text class="lbl" x="${pts[i][0] + 12}" y="${pts[i][1] + 4}">${W < 500 ? "" : s.short + " "}${ordinal(h[i][s.k])}</text>` : ""}</g>`;
+      ${i >= 0 ? `<text class="lbl" x="${pts[i][0] + 12}" y="${pts[i][1] + 4}">${s.short} ${ordinal(h[i][s.k])}</text>` : ""}</g>`;
   });
   $("chart").innerHTML = `<div class="legend">${SERIES.map(s => `<span><i class="${s.dash ? "dash" : ""}" style="border-color:${s.c}"></i>${s.name}</span>`).join("")}</div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(TEAM.name)}: analytical rank and standings rank by season">
       <g class="grid">${ticks.map(t => `<line x1="${L}" x2="${W - R + 10}" y1="${y(t)}" y2="${y(t)}"/>`).join("")}</g>
       <g class="axis">${ticks.map(t => `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${ordinal(t)}</text>`).join("")}
-        ${h.map((e, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(W < 500 ? e.name.slice(2) : e.name)}</text>`).join("")}</g>
+        ${h.map((e, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(e.name)}</text>`).join("")}</g>
       <line class="xhair" id="xhair" y1="${T}" y2="${H - B}" visibility="hidden"/>
       ${lines.join("")}
     </svg><div class="tip" id="tip" hidden></div>`;
   // the two end labels can collide: keep them 15 apart
   const labels = [...$("chart").querySelectorAll(".lbl")].sort((p, q) => p.getAttribute("y") - q.getAttribute("y"));
   if (labels.length === 2 && labels[1].getAttribute("y") - labels[0].getAttribute("y") < 15)
-{
-    const same = labels[0].getAttribute("y") === labels[1].getAttribute("y");
-    if (W < 500 && same) labels[1].remove();   // one number for both; the legend names the lines
-    else { const low = Math.min(+labels[0].getAttribute("y") + 15, y(n) + 5); labels[1].setAttribute("y", low); labels[0].setAttribute("y", low - 15); }
-  }
+    labels[1].setAttribute("y", +labels[0].getAttribute("y") + 15);
   const svg = $("chart").querySelector("svg"), chart = $("chart"), tip = $("tip");
   svg.addEventListener("pointermove", ev => {
     const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
@@ -461,7 +411,7 @@ function drawLineup() {
     : src.opening ? `The lineup on opening night (${esc(longDate(src.opening))}): the lines, pairs and units the team used in
       its first game, from the NHL's shift charts.`
     : src.updated ? `From <a href="${esc(src.url)}">${esc(src.site)}</a>, updated
-      ${esc(new Date(src.updated).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))}${src.via ? `, based on ${esc(src.via.replace(/ \((.*)\)$/, ", $1"))}` : ""}.`
+      ${esc(new Date(src.updated).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))}${src.via ? ` (via ${esc(src.via)})` : ""}.`
     : "No lineup from Daily Faceoff yet.";
   $("forwards").innerHTML = LU.lines.map(l => `<div class="line">${l.map(p => card(p)).join("")}</div>`).join("");
   $("defence").innerHTML = LU.pairs.map(pr => `<div class="line pair">${pr.map(p => card(p)).join("")}</div>`).join("");
