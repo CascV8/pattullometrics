@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teams · Pattullometrics</title>
+<meta name="description" content="All 32 NHL teams ranked by their metrics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
@@ -18,11 +19,11 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--body); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--body); }
 a { color: var(--accent); }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
-.nav { margin: 0 0 14px; font: 600 .86rem var(--body); display: flex; gap: 14px; }
-h1 { font: 700 2.6rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 4px; }
+.nav { margin: 0 0 14px; font: 600 .875rem var(--body); display: flex; gap: 14px; }
+h1 { font: 700 2.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 4px; }
 .sub { color: var(--muted); font-weight: 600; margin: 0 0 20px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
 .team { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px;
@@ -32,17 +33,37 @@ h1 { font: 700 2.6rem/1 var(--display); text-transform: uppercase; letter-spacin
 @media (prefers-reduced-motion: no-preference) { .team:hover { transform: translateY(-2px); } }
 .team:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .team img { width: 64px; height: 44px; object-fit: contain; }
-.team .nm { font: 700 1.15rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .01em; }
-.team .rec { color: var(--muted); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.team .nm { font: 700 1.25rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.team .rec { color: var(--muted); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pct { display: inline-grid; place-items: center; width: 54px; aspect-ratio: 1; border-radius: 8px;   /* square */
-  font: 700 1.3rem/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  font: 700 1.25rem/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .t-elite { background: var(--elite) } .t-good { background: var(--good) } .t-avg { background: var(--avg) } .t-weak { background: var(--weak) }
 .t-none { background: var(--track); color: var(--muted) }
 .status { color: var(--muted); }
 .head { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.season { font: 600 .82rem var(--body); color: var(--muted); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+.season { font: 600 .875rem var(--body); color: var(--muted); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+select { font: 600 .875rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
   border-radius: 6px; padding: 6px 8px; }
+
+/* ── The same on every page: five text sizes (14, 16, 20, 28, 40 px), one control height, one nav ── */
+:root { --h: 36px; --on-light: #0b1117; }
+@media (pointer: coarse) { :root { --h: 44px; } }   /* fingers get bigger targets than a mouse */
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0 0 8px; font: 600 .875rem var(--body); }
+.nav a { display: inline-flex; align-items: center; min-height: var(--h); color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+.seg button, select, input:not([type="checkbox"]), .dl, .dl-trend, .dl-card, .filters-btn { min-height: var(--h); }
+.seg button, label { text-transform: none; letter-spacing: 0; font-size: .875rem; }
+input, select { font-size: 1rem; }   /* under 16 px an iPhone zooms in on focus */
+.t-elite, .t-weak { color: var(--on-light); }   /* white fails contrast on the light blue and the orange */
+.note { border: 0; padding: 0; background: none; color: var(--muted); max-width: 75ch; font-size: .875rem; }
+.note b { color: var(--ink); font-weight: 600; }
+:is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+summary { min-height: var(--h); display: flex; align-items: center; }
+h1 { text-wrap: balance; }
+
+.sub { font-weight: 400; } .rec .pts { margin-left: 8px; }
+.team { grid-template-columns: 56px 1fr auto; } .team img { width: 56px; height: 40px; }
+.pct { width: 52px; }
 </style>
 </head>
 <body>
@@ -69,11 +90,11 @@ async function show(y) {
   catch { $("status").textContent = "No team pages for that season."; $("status").hidden = false; $("grid").innerHTML = ""; return; }
   $("status").hidden = true;
   const n = d.teams.length;
-  $("sub").textContent = `${d.seasonName} · best to worst: each team's overall rank of ${n}, from the average of its metric ranks`;
+  $("sub").textContent = `Ranked by the average of each team's metric ranks`;
   const teams = [...d.teams].sort((a, b) => (a.rank ?? n + 1) - (b.rank ?? n + 1) || a.name.localeCompare(b.name));
   $("grid").innerHTML = teams.map(t => `<a class="team" href="team.html?team=${t.abbrev}&season=${y}">
     <img src="logos/${t.abbrev}.svg" alt="" onerror="this.style.visibility='hidden'">
-    <span><div class="nm">${esc(t.name)}</div><div class="rec">${esc(t.record)} · ${t.points} pts</div></span>
+    <span><div class="nm">${esc(t.name)}</div><div class="rec">${esc(t.record)} <span class="pts">${t.points} pts</span></div></span>
     <span class="pct ${rankTier(t.rank, n)}" title="Team overall: ${t.rank ? ordinal(t.rank) : "–"} of ${n}">${t.rank ? ordinal(t.rank) : "–"}</span></a>`).join("");
 }
 

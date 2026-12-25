@@ -16,32 +16,32 @@
 
 * { box-sizing: border-box }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--body); }
-.wrap { max-width: 1320px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 48px; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.45 var(--body); }
+body { margin: 0; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 48px; }
 
 header { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; margin-bottom: 20px; }
-h1 { font: 700 2.4rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0; text-wrap: balance; }
+h1 { font: 700 2.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0; text-wrap: balance; }
 h1 span { color: var(--accent); }
 .sub { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
-.seg button { font: 600 .82rem var(--body); letter-spacing: .03em; text-transform: uppercase; border: 0; background: none;
+.seg button { font: 600 .875rem var(--body); letter-spacing: .03em; text-transform: uppercase; border: 0; background: none;
   color: var(--muted); padding: 7px 12px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .seg button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-label.sort { display: inline-flex; gap: 8px; align-items: center; font: 600 .82rem var(--body); text-transform: uppercase;
+label.sort { display: inline-flex; gap: 8px; align-items: center; font: 600 .875rem var(--body); text-transform: uppercase;
   letter-spacing: .03em; color: var(--muted); }
-select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+select { font: 600 .875rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
   border-radius: 6px; padding: 6px 8px; max-width: 220px; }
 
-.note { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface);
+.note { border: 1px solid var(--line); background: var(--surface);
   border-radius: 6px; padding: 10px 14px; margin: 0 0 16px; max-width: 80ch; }
 .note b { color: var(--accent); }
-.back { margin: 0 0 8px; font: 600 .86rem var(--body); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-.back a, .note a { color: var(--accent); }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--muted); margin: 0 0 18px; }
+.note a { color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .875rem; color: var(--muted); margin: 0 0 18px; }
 .legend i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
 
 .grid { display: grid; grid-template-columns: minmax(0, 1240px); gap: 28px; align-items: start; }
@@ -56,17 +56,17 @@ select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surfa
 .player { width: fit-content; max-width: 100%; min-width: 0; }   /* the buttons line up with the cards' right edge */
 /* Download buttons above each pair (not part of the image). */
 .card-tools { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 6px; }
-.card-tools button { font: 600 .78rem var(--body); letter-spacing: .03em; color: var(--ink); background: var(--surface);
+.card-tools button { font: 600 .875rem var(--body); letter-spacing: .03em; color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
 .card-tools button:disabled { opacity: .6; cursor: progress; }
 .card-tools label.sort { margin-right: auto; }   /* the season picker on the left of the row, the downloads on the right */
 
 /* Progression: one small panel per category, its percentile season by season (the league median dashed at 50). */
 .trend { margin-top: 28px; }
-.trend h2 { font: 700 1.3rem/1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 4px; }
-.trend .cap { color: var(--muted); font-size: .84rem; margin: 0 0 12px; }
+.trend h2 { font: 700 1.25rem/1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 4px; }
+.trend .cap { color: var(--muted); font-size: .875rem; margin: 0 0 12px; }
 .trend-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; justify-content: space-between; }
-.trend-head button { font: 600 .78rem var(--body); letter-spacing: .03em; color: var(--ink); background: var(--surface);
+.trend-head button { font: 600 .875rem var(--body); letter-spacing: .03em; color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
 .trend-head button:disabled { opacity: .6; cursor: progress; }
 #trend-shot { padding: 4px 0; }
@@ -76,8 +76,8 @@ select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surfa
 @media (max-width: 860px) { .panels { grid-template-columns: minmax(0, 1fr); } }   /* as the stat card's sections */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 6px; min-width: 0; }
 .panel .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.panel .pt { font: 600 .8rem var(--display); letter-spacing: .07em; text-transform: uppercase; }
-.panel .pv { font: 700 1.2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.panel .pt { font: 600 .875rem var(--display); letter-spacing: .07em; text-transform: uppercase; }
+.panel .pv { font: 700 1.25rem/1 var(--display); font-variant-numeric: tabular-nums; }
 .panel svg { display: block; width: 100%; height: auto; overflow: visible; }
 .panel .grid-l { stroke: var(--line); stroke-width: 1; }
 .panel .mid { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
@@ -91,9 +91,9 @@ select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surfa
 .panel.overall { border-color: color-mix(in srgb, var(--ink) 30%, var(--line)); }
 .dot-elite { fill: var(--elite); } .dot-good { fill: var(--good); } .dot-avg { fill: var(--avg); } .dot-weak { fill: var(--weak); }
 .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--track); color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); font: 700 .9rem/1 var(--display);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); font: 700 .875rem/1 var(--display);
   font-variant-numeric: tabular-nums; padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
-.trend details { margin-top: 10px; color: var(--muted); font-size: .84rem; }
+.trend details { margin-top: 10px; color: var(--muted); font-size: .875rem; }
 .trend summary { cursor: pointer; font-weight: 600; }
 .trend table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .trend th, .trend td { padding: 3px 10px 3px 0; text-align: right; border-bottom: 1px solid var(--line); }
@@ -108,8 +108,8 @@ select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surfa
 .side .who { background: var(--team); color: var(--team-ink); padding: 10px 12px; display: flex; align-items: center; gap: 12px; }
 .side .who .shot { width: 72px; height: 72px; border-radius: 50%; flex: none;
   background: color-mix(in srgb, var(--team-ink) 14%, transparent); border: 3px solid color-mix(in srgb, var(--team-ink) 40%, transparent); }
-.side .who .name { font: 700 1.3rem/1.02 var(--display); text-transform: uppercase; text-wrap: balance; }
-.side .who .line { font: 600 .78rem var(--body); opacity: .9; }
+.side .who .name { font: 700 1.25rem/1.02 var(--display); text-transform: uppercase; text-wrap: balance; }
+.side .who .line { font: 600 .875rem var(--body); opacity: .9; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; flex: 1; }
 /* The tiles share out the card's height; each keeps its name on top and its bar at the bottom. */
 .tiles .cat { display: flex; flex-direction: column; }
@@ -125,35 +125,35 @@ select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surfa
 .cat[data-tier="t-elite"] { --tc: var(--elite); } .cat[data-tier="t-good"] { --tc: var(--good); }
 .cat[data-tier="t-avg"] { --tc: var(--avg); } .cat[data-tier="t-weak"] { --tc: var(--weak); }
 .cat .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.cat .t { font: 600 .8rem var(--display); letter-spacing: .07em; text-transform: uppercase; overflow-wrap: anywhere; }
-.cat .p { font: 700 1.55rem/1 var(--display); font-variant-numeric: tabular-nums; }
-.cat .sub { font-size: .74rem; color: var(--muted); margin-bottom: 5px; }
+.cat .t { font: 600 .875rem var(--display); letter-spacing: .07em; text-transform: uppercase; overflow-wrap: anywhere; }
+.cat .p { font: 700 1.75rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.cat .sub { font-size: .875rem; color: var(--muted); margin-bottom: 5px; }
 .cat .bar { display: block; margin-top: 4px; }
 .cat.overall { border-width: 2px; }
-.cat.overall .p { font-size: 3.2rem; }
+.cat.overall .p { font-size: 2.5rem; }
 .cat.overall .t { font-size: 1rem; }
 /* Too narrow for the pair side by side without wrapping stat names: the categories card goes on top */
-@media (max-width: 1240px) {
+@media (max-width: 1130px) {
   .pair { grid-template-columns: minmax(0, max-content); }
   .side { max-width: 420px; }
 }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
 .band { background: var(--team); color: var(--team-ink); padding: 12px 14px 10px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
-.band .name { font: 700 1.65rem/1.02 var(--display); text-transform: uppercase; letter-spacing: .01em; grid-column: 1; text-wrap: balance; }
-.band .tag { grid-column: 2; grid-row: 1 / span 2; align-self: start; text-align: right; font: 600 .78rem/1.3 var(--display);
+.band .name { font: 700 1.75rem/1.02 var(--display); text-transform: uppercase; letter-spacing: .01em; grid-column: 1; text-wrap: balance; }
+.band .tag { grid-column: 2; grid-row: 1 / span 2; align-self: start; text-align: right; font: 600 .875rem/1.3 var(--display);
   letter-spacing: .08em; text-transform: uppercase; opacity: .92; }
-.band .tag b { display: block; font-size: 1.5rem; line-height: 1; letter-spacing: .02em; }
-.band .line { font: 600 .82rem var(--body); letter-spacing: .02em; opacity: .9; font-variant-numeric: tabular-nums; }
+.band .tag b { display: block; font-size: 1.75rem; line-height: 1; letter-spacing: .02em; }
+.band .line { font: 600 .875rem var(--body); letter-spacing: .02em; opacity: .9; font-variant-numeric: tabular-nums; }
 
 .head { display: grid; grid-template-columns: auto 1fr 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-bottom: 1px solid var(--line);
   contain: inline-size; }   /* the chips wrap to the card's width rather than setting it */
 @media (max-width: 520px) { .head { grid-template-columns: auto 1fr; } .head > div:nth-child(3) { grid-column: 2; } }
 .big { font: 700 2.5rem/1 var(--display); font-variant-numeric: tabular-nums; }
-.big small { font-size: 1.1rem; }
-.head .cap { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.big small { font-size: 1rem; }
+.head .cap { font-size: .875rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.chip { font: 600 .74rem/1.2 var(--body); padding: 4px 7px; border-radius: 999px; background: var(--track); color: var(--ink); }
+.chip { font: 600 .875rem/1.2 var(--body); padding: 4px 7px; border-radius: 999px; background: var(--track); color: var(--ink); }
 .chip b { color: var(--elite); }
 .chip.worst b { color: var(--weak); }
 
@@ -164,11 +164,11 @@ select { font: 600 .9rem var(--body); color: var(--ink); background: var(--surfa
 @media (max-width: 860px) { .sections { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 section { padding: 8px 10px 9px; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px;
   background: color-mix(in srgb, var(--track) 35%, var(--surface)); min-width: 0; }
-h3 { font: 600 .78rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 2px 0 4px; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) 3.9em 48px 2.4em; gap: 6px; align-items: center; padding: 2px 0; font-size: .84rem; }
+h3 { font: 600 .875rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 2px 0 4px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 3.9em 48px 2.4em; gap: 6px; align-items: center; padding: 2px 0; font-size: .875rem; }
 .row .lab { overflow-wrap: anywhere; line-height: 1.25; }   /* full names wrap rather than being cut off */
 .row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-.row .pct { text-align: right; font: 700 .95rem var(--display); font-variant-numeric: tabular-nums; }
+.row .pct { text-align: right; font: 700 1rem var(--display); font-variant-numeric: tabular-nums; }
 .bar { position: relative; height: 7px; background: var(--track); border-radius: 4px; }
 .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
 .bar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); opacity: .6; }
@@ -176,25 +176,58 @@ h3 { font: 600 .78rem var(--display); letter-spacing: .1em; text-transform: uppe
 .t-elite { background: var(--elite) } .t-good { background: var(--good) } .t-avg { background: var(--avg) } .t-weak { background: var(--weak) }
 
 @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .35s ease; } }
+
+/* ── The same on every page: five text sizes (14, 16, 20, 28, 40 px), one control height, one nav ── */
+:root { --h: 36px; --on-light: #0b1117; }
+@media (pointer: coarse) { :root { --h: 44px; } }   /* fingers get bigger targets than a mouse */
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0 0 8px; font: 600 .875rem var(--body); }
+.nav a { display: inline-flex; align-items: center; min-height: var(--h); color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+.seg button, select, input:not([type="checkbox"]), .dl, .dl-trend, .dl-card, .filters-btn { min-height: var(--h); }
+.seg button, label { text-transform: none; letter-spacing: 0; font-size: .875rem; }
+input, select { font-size: 1rem; }   /* under 16 px an iPhone zooms in on focus */
+.t-elite, .t-weak { color: var(--on-light); }   /* white fails contrast on the light blue and the orange */
+.note { border: 0; padding: 0; background: none; color: var(--muted); max-width: 75ch; font-size: .875rem; }
+.note b { color: var(--ink); font-weight: 600; }
+:is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+summary { min-height: var(--h); display: flex; align-items: center; }
+h1 { text-wrap: balance; }
+
+.card-tools, .trend-head { align-items: center; } .card-tools { gap: 8px; margin-bottom: 10px; }
+.head .cap, .cat .sub { text-transform: none; letter-spacing: 0; }
+.cat .t, .panel .pt, h3 { letter-spacing: .04em; }
+.panel text { font-size: 16px; } .panel text.now { font-weight: 600; }
+.trend details { margin-top: 4px; }
+.back-row { display: none; }
+@media (max-width: 560px) { .card-tools { flex-wrap: wrap; } .card-tools label.sort { width: 100%; } .card-tools .dl { flex: 1; } }
+.legend p { flex-basis: 100%; margin: 0; }
+.body { margin-inline: auto; } .wrap:has(#back:not([hidden])) .body { width: 100%; max-width: 1108px; } .player, .pair { width: 100%; }
+@media (min-width: 1131px) { .pair { grid-template-columns: 340px minmax(0, 1fr); } .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1130px) { .body .grid, .pair { grid-template-columns: minmax(0, 1fr); } .side { max-width: none; } }
+label.sort { text-transform: none; letter-spacing: 0; font-size: .875rem; }
+.legend { margin: 16px 0 0; }
+.wrap .body .grid { grid-template-columns: minmax(0, 1fr); }
+summary { display: list-item; line-height: var(--h); }
+.nav[hidden] { display: none; }
 </style>
 
 <div class="wrap">
   <header>
     <div>
-      <p class="back" id="back" hidden><a href="./" class="back-link" onclick="if (document.referrer &amp;&amp; history.length &gt; 1) { history.back(); return false; }">← Back</a> <a href="./">Home</a></p>
+      <p class="nav" id="back" hidden><a href="./" class="back-link" onclick="if (document.referrer &amp;&amp; history.length &gt; 1) { history.back(); return false; }">← Back</a><a href="./">Home</a></p>
       <h1>Microstat Cards <span id="season"></span></h1>
-      <p class="sub" id="sub">Ranked against every qualified skater at their position.
-        A custom xG model scores every shot; Edge numbers come from NHL puck and player tracking.</p>
+      <p class="sub" id="sub">Percentiles against every qualified skater at the position.
+        Speed, shot strength and zone time come from NHL tracking.</p>
     </div>
     <div class="controls">
       <div class="seg" role="group" aria-label="Stat basis">
-        <button type="button" id="m-5v5" data-mode="5v5" aria-pressed="true">5v5 per 60</button>
-        <button type="button" id="m-all" data-mode="all" aria-pressed="false">All-sit per 60</button>
+        <button type="button" id="m-5v5" data-mode="5v5" aria-pressed="true">5v5</button>
+        <button type="button" id="m-all" data-mode="all" aria-pressed="false">All situations</button>
       </div>
       <div class="seg" role="group" aria-label="Position" id="pos-seg">
         <button type="button" id="p-all" data-pos="all" aria-pressed="true">All</button>
         <button type="button" id="p-F" data-pos="F" aria-pressed="false">Forwards</button>
-        <button type="button" id="p-D" data-pos="D" aria-pressed="false">Defense</button>
+        <button type="button" id="p-D" data-pos="D" aria-pressed="false">Defence</button>
       </div>
       <label class="sort" for="sort" id="sort-label">Sort <select id="sort"></select></label>
     </div>
@@ -202,20 +235,19 @@ h3 { font: 600 .78rem var(--display); letter-spacing: .1em; text-transform: uppe
 
   <p class="note" id="note" hidden></p>
 
+  <div class="body">
+  <div class="grid" id="grid"></div>
   <div class="legend">
     <span><i class="t-elite"></i>90th+</span><span><i class="t-good"></i>67–89th</span>
     <span><i class="t-avg"></i>33–66th</span><span><i class="t-weak"></i>below 33rd</span>
-    <span>Tick = league median. A higher percentile is always better: for stats where fewer is better (penalties taken, goals and xG against on/off ice, beaten on goals against), fewer ranks higher.</span>
+    <p>The tick is the league median. Higher is always better: fewer penalties or goals against ranks higher.</p>
   </div>
-
-  <div class="body">
-  <div class="grid" id="grid"></div>
 
   <div class="trend" id="trend" hidden>
     <div id="trend-shot">
       <div class="trend-head"><h2 id="trend-title">By season</h2>
         <button type="button" class="dl-trend" id="dl-trend">Download PNG</button></div>
-      <p class="cap">Each category's percentile, season by season; the number is the season shown above. Dashed line = the league median (50th). Dot colour = tier. * Season in progress.</p>
+      <p class="cap">Percentile each season. The dashed line is the league median. * In progress.</p>
       <div class="panels" id="panels"></div>
     </div>
     <details><summary>Show as a table</summary><div id="trend-table"></div></details>
@@ -373,11 +405,11 @@ function card(c) {
     <div class="band">
       <div class="name">${esc(c.name)}</div>
       <div class="tag"><b>${esc(c.team)}</b>${esc(c.group)}</div>
-      <div class="line">${c.gp_played > c.gp ? `${c.gp} GP tracked (${c.gp_played} played)` : `${c.gp} GP`} · ${c.g}G ${c.a}A ${c.g + c.a}P</div>
+      <div class="line">${c.gp_played > c.gp ? `${c.gp} GP tracked (${c.gp_played} played)` : `${c.gp} GP`}, ${c.g}G ${c.a}A ${c.g + c.a}P</div>
     </div>
     <div class="head">
       <div>${m[DATA.headline] ? `<div class="big">${m[DATA.headline].v.toFixed(1)}<small>%</small></div>
-        <div class="cap">${state.mode === "5v5" ? "5v5" : "All-sit"} xGF% · ${ord(m[DATA.headline].pct)}</div>` : ""}</div>
+        <div class="cap">${state.mode === "5v5" ? "5v5" : "All situations"} xGF%, ${ord(m[DATA.headline].pct)}</div>` : ""}</div>
       <div><div class="cap">Best marks</div><div class="chips">${chips(signature, "best")}</div></div>
       <div><div class="cap">Worst marks</div><div class="chips">${chips(weakest, "worst")}</div></div>
     </div>
@@ -385,13 +417,13 @@ function card(c) {
   </article>`;
   const strip = `<aside class="card side" aria-label="${esc(c.name)} categories">
     <div class="who">${headshot(c)}<div><div class="name">${esc(c.name)}</div>
-      <div class="line">${esc(c.team)} · ${esc(c.group)} · ${state.mode === "5v5" ? "5v5" : "All situations"}</div></div></div>
+      <div class="line">${esc(c.team)}, ${esc(c.group)}, ${state.mode === "5v5" ? "5v5" : "All situations"}</div></div></div>
     <div class="tiles">${overall(c)}${cats}</div>
   </aside>`;
   const file = c.name.replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") + `-${DATA.season}`;
   return `<div class="player"><div class="card-tools">${DATA.site ? `<label class="sort pseason" hidden>Season <select class="pseason-sel"></select></label>` : ""}
-      <button type="button" class="dl" data-what="pair" data-file="${esc(file)}-microstats">Download cards</button>
-      <button type="button" class="dl" data-what="side" data-file="${esc(file)}-categories">Categories card</button></div>
+      <button type="button" class="dl" data-what="pair" data-file="${esc(file)}-microstats">Download both</button>
+      <button type="button" class="dl" data-what="side" data-file="${esc(file)}-categories">Download categories</button></div>
     <div class="pair" style="--team:${team};--team-ink:${ink}">${strip}${statCard}</div></div>`;
 }
 
@@ -470,12 +502,12 @@ function renderTrend() {
   for (const t of seasons) for (const c of Object.keys(t.cats)) if (!titles.includes(c)) titles.push(c);
   const series = [["Overall", seasons.map(t => t.overall)], ...titles.map(c => [c, seasons.map(t => t.cats[c])])];
   const short = t => `${String(t.season).slice(2)}-${String(t.season + 1).slice(2)}${t.early ? "*" : ""}`;
-  const W = 380, H = 150, L = 24, R = 12, T = 10, B = 20;   // a wide panel: three across
-  const x = i => L + (seasons.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (seasons.length - 1));
+  const W = 380, H = 172, L = 30, R = 26, T = 12, B = 30;   // a wide panel: three across
+  const x = i => L + 14 + (seasons.length === 1 ? (W - L - R - 14) / 2 : i * (W - L - R - 14) / (seasons.length - 1));
   const y = p => T + (1 - (p - 1) / 98) * (H - T - B);
   const dot = p => p >= 90 ? "dot-elite" : p >= 67 ? "dot-good" : p >= 33 ? "dot-avg" : "dot-weak";
   const c0 = DATA.cards[0];
-  document.getElementById("trend-title").textContent = `${c0.name} · by season · ${state.mode === "5v5" ? "5v5" : "all situations"}`;
+  document.getElementById("trend-title").textContent = `${c0.name} by season, ${state.mode === "5v5" ? "5v5" : "all situations"}`;
   document.getElementById("panels").innerHTML = series.map(([title, vals], k) => {
     const pts = vals.map((v, i) => v == null || !isFinite(v) ? null : [x(i), y(shown(v)), shown(v), seasons[i]]);
     const path = pts.reduce((d, p, i) => !p ? d : d + `${d && pts[i - 1] ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`, "");
@@ -483,8 +515,8 @@ function renderTrend() {
     return `<div class="panel${k === 0 ? " overall" : ""}">
       <div class="ph"><span class="pt">${esc(title)}</span><span class="pv">${here ? ord(here[2]) : "–"}</span></div>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)} percentile by season: ${pts.filter(Boolean).map(p => `${p[3].name} ${ord(p[2])}`).join(", ")}">
-        ${[1, 99].map(v => `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 4}" y="${y(v) + 3}" text-anchor="end">${v}</text>`).join("")}
-        <line class="mid" x1="${L}" x2="${W - R}" y1="${y(50)}" y2="${y(50)}"/><text x="${L - 4}" y="${y(50) + 3}" text-anchor="end">50</text>
+        ${[1, 99].map(v => `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 4}" y="${y(v) + 5}" text-anchor="end">${v}</text>`).join("")}
+        <line class="mid" x1="${L}" x2="${W - R}" y1="${y(50)}" y2="${y(50)}"/><text x="${L - 4}" y="${y(50) + 5}" text-anchor="end">50</text>
         ${seasons.map((t, i) => `<text x="${x(i)}" y="${H - 4}" text-anchor="middle"${String(t.season) === String(PICKER?.here) ? ' class="now"' : ""}>${short(t)}</text>`).join("")}
         <path class="ln" d="${path}"/>
         ${pts.filter(Boolean).map(p => `<g class="pt"><circle class="pt-dot ${dot(p[2])}${String(p[3].season) === String(PICKER?.here) ? " now" : ""}" cx="${p[0]}" cy="${p[1]}" r="4"/><circle class="hit" cx="${p[0]}" cy="${p[1]}" r="11" data-tip="${ord(p[2])}"/></g>`).join("")}
@@ -536,9 +568,8 @@ document.getElementById("season").textContent = early ? `${DATA.season} so far` 
 if (early) {
   const gp = Math.max(...DATA.cards.map(c => c.gp));
   const note = document.getElementById("note");
-  note.innerHTML = `<b>Small sample.</b> ${DATA.season} rates come from ${gp === 1 ? "1 game" : `${gp} games`} or fewer, ` +
-    `ranked against full seasons from ${esc(DATA.vs_season)}. Read them as an early look: a single shift can move a percentile ` +
-    `by 20 points this early. Edge numbers are ${esc(DATA.season)} tracking so far, and top speed is a season maximum that only climbs as games are added.`;
+  note.innerHTML = `<b>Season in progress.</b> ${gp === 1 ? "1 game" : `${gp} games`}, ranked against full seasons from ${esc(DATA.vs_season)}. ` +
+    `One shift can move a percentile by 20 points.`;
   note.hidden = false;
 }
 document.addEventListener("click", e => {
